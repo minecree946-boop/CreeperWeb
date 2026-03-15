@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreeperXD202-official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --neon-green: #00ff00;
+            --text-light: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(0, 255, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom cursor */
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--neon-green);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Scroll Progress */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--neon-green);
+            width: 0%;
+            z-index: 1000;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        .loader-text {
+            font-size: 2rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px var(--neon-green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+        .nav-logo {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .nav-logo span { color: var(--neon-green); }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Hero Section (Home) */
+        #home {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop') center/cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        .glow-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            border-radius: 5px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .glow-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+
+        /* About Section */
+        section {
+            padding: 100px 50px;
+            min-height: 100vh;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--neon-green);
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+            transition: transform 0.3s;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.1);
+        }
+        .skills {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .skill-item {
+            text-align: center;
+        }
+        .skill-item i {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        /* Channels Section */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .video-card {
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.4s;
+            position: relative;
+        }
+        .video-card:hover {
+            transform: scale(1.05);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        .video-thumb {
+            width: 100%;
+            height: 180px;
+            background: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: var(--neon-green);
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .social-links {
+            text-align: center;
+            margin-top: 50px;
+        }
+        .social-links a {
+            color: var(--text-light);
+            font-size: 2rem;
+            margin: 0 15px;
+            transition: 0.3s;
+        }
+        .social-links a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #020202;
+            border-top: 1px solid var(--neon-green);
+            box-shadow: 0 -5px 20px rgba(0, 255, 0, 0.1);
+        }
+
+        /* Floating Particles */
+        .particle {
+            position: absolute;
+            background: var(--neon-green);
+            border-radius: 50%;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            nav { padding: 20px; flex-direction: column; gap: 15px; }
+            .nav-links a { margin: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader">
+        <h1 class="loader-text">INITIALIZING...</h1>
+    </div>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <nav>
+        <div class="nav-logo">CreeperXD202<span>_</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#channels">Channels</a>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div id="particles-container"></div>
+        <div class="hero-content gs-reveal">
+            <h1>CreeperXD202-official Website</h1>
+            <p style="margin-bottom: 30px; font-size: 1.2rem; color: #ccc;">Level up your gameplay experience.</p>
+            <a href="#channels" class="glow-btn">Explore Now</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title gs-reveal">About the Player</h2>
+        <div class="glass-card gs-reveal">
+            <h3>Player Profile</h3>
+            <p style="margin-top: 15px; line-height: 1.6; color: #ddd;">
+                Welcome to the official hub of CreeperXD202. I create high-energy gaming content, epic Minecraft builds, and intense live streams. Join the community and watch the journey unfold.
+            </p>
+            
+            <div class="skills">
+                <div class="skill-item">
+                    <i class="fa-solid fa-cube"></i>
+                    <h4>Minecraft</h4>
+                </div>
+                <div class="skill-item">
+                    <i class="fa-solid fa-headset"></i>
+                    <h4>Livestreams</h4>
+                </div>
+                <div class="skill-item">
+                    <i class="fa-brands fa-youtube"></i>
+                    <h4>Shorts</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="channels">
+        <h2 class="section-title gs-reveal">Content Hub</h2>
+        <div class="grid-container">
+            <div class="video-card gs-reveal">
+                <div class="video-thumb" style="background: url('https://img.youtube.com/vi/HhxhwpWbk3w/hqdefault.jpg') center/cover;">
+                    <i class="fa-solid fa-play" style="text-shadow: 0 0 15px #000;"></i>
+                </div>
+                <div class="video-info">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 5px;">🛠️ Best Mods for Mojo Launcher (Android) | Fast, Smooth & Stable Gameplay</h3>
+                    <p style="color: #888; margin: 10px 0; font-size: 0.9rem;">111 Views • Jan 17, 2026</p>
+                    <a href="https://youtu.be/HhxhwpWbk3w?si=9sakCCRmRgwBM-Bm" target="_blank" style="color: var(--neon-green); text-decoration: none; font-weight: 600;">Watch Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="video-card gs-reveal">
+                <div class="video-thumb" style="background: url('https://img.youtube.com/vi/1eq-SAwRAO4/hqdefault.jpg') center/cover;">
+                    <i class="fa-solid fa-play" style="text-shadow: 0 0 15px #000;"></i>
+                </div>
+                <div class="video-info">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 5px;">🚀 UnityCraft – Season 1 Now Public! Explore, Build & Battle...</h3>
+                    <p style="color: #888; margin: 10px 0; font-size: 0.9rem;">236 Views • Feb 11, 2026</p>
+                    <a href="https://youtu.be/1eq-SAwRAO4?si=yAN0S9fjREHXpJfO" target="_blank" style="color: var(--neon-green); text-decoration: none; font-weight: 600;">Watch Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+            
+            <div class="video-card gs-reveal">
+                <div class="video-thumb" style="background: url('https://img.youtube.com/vi/DnYqF1hTar0/hqdefault.jpg') center/cover;">
+                    <i class="fa-solid fa-play" style="text-shadow: 0 0 15px #000;"></i>
+                </div>
+                <div class="video-info">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 5px;">How To use nLogin security plugin 😮 Full tutorial 💫</h3>
+                    <p style="color: #888; margin: 10px 0; font-size: 0.9rem;">89 Views • Feb 22, 2026</p>
+                    <a href="https://youtu.be/DnYqF1hTar0?si=dNXCN5Xtly6p4dyz" target="_blank" style="color: var(--neon-green); text-decoration: none; font-weight: 600;">Watch Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-links gs-reveal">
+            <a href="https://youtube.com/@creeperxd202-official?si=q0YYqQbk0_hIWd6q" target="_blank" class="glow-btn" style="margin-bottom: 30px;">
+                <i class="fa-brands fa-youtube"></i> Subscribe
+            </a>
+            <br>
+            <a href="#"><i class="fa-brands fa-discord"></i></a>
+        </div>
+    </section>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 CreeperXD202-official. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursorDot');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+
+        // Add hover effect to interactive elements
+        const interactives = document.querySelectorAll('a, .glow-btn, .video-card');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.width = '40px';
+                cursor.style.height = '40px';
+                cursor.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.width = '20px';
+                cursor.style.height = '20px';
+                cursor.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+
+        // Smooth Scrolling for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Floating Particles Creation
+        const container = document.getElementById('home');
+        for(let i = 0; i < 20; i++) {
+            let particle = document.createElement('div');
+            particle.className = 'particle';
+            let size = Math.random() * 5 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.top = Math.random() * 100 + 'vh';
+            particle.style.boxShadow = `0 0 ${size * 2}px #00ff00`;
+            container.appendChild(particle);
+
+            // Animate particles
+            gsap.to(particle, {
+                y: -100 - Math.random() * 200,
+                x: (Math.random() - 0.5) * 100,
+                opacity: 0,
+                duration: Math.random() * 3 + 2,
+                repeat: -1,
+                delay: Math.random() * 2,
+                ease: "power1.inOut"
+            });
+        }
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.addEventListener("load", () => {
+            // Remove Loader
+            gsap.to(".loader", {
+                opacity: 0,
+                duration: 1,
+                onComplete: () => {
+                    document.querySelector(".loader").style.display = "none";
+                }
+            });
+
+            // Hero Animation
+            gsap.from(".hero-content", {
+                y: 50,
+                opacity: 0,
+                duration: 1.5,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+
+            // Scroll Reveal Animations
+            const revealElements = document.querySelectorAll('.gs-reveal');
+            revealElements.forEach((el) => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 80%",
+                        toggleActions: "play none none reverse"
+                    },
+                    y: 50,
+                    opacity: 0,
+                    duration: 1,
+                    ease: "power2.out"
+                });
+            });
+        });
+    </script>
+</body>
+</html>
